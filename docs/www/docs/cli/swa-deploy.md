@@ -47,14 +47,15 @@ You can deploy a front-end application (without an API) to Azure Static Web Apps
 
 1. If your front-end application requires a build step, run [`swa build`](./swa-build) or refer to your application build instructions.
 
-**Option 1:** From build folder you would like to deploy, run the deploy command:
+**Option 1:** If your `swa-cli.config.json` specifies the build folder as the `outputLocation`, run the deploy command from the project folder:
 
 ```bash
-cd build/
 swa deploy
 ```
 
 > Note: the "build" folder must contain the static content of your app to be deployed!
+>
+> Run the command from outside the build folder. The deploy client cannot package the app when the current working directory is the same as, or inside, the folder being deployed.
 
 **Option 2:** You can also deploy a specific folder:
 
