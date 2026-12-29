@@ -34,6 +34,12 @@ describe("string utilities", () => {
 
       expect(actual).toBe('{"hello": "world","but": "not // this or /* this */ or /* this"}');
     });
+
+    it("should keep URLs after a string that ends with a backslash", () => {
+      const json = '{"prefix": "C:\\\\tools\\\\", "homepage": "https://example.com"}';
+
+      expect(stripJsonComments(json)).toBe(json);
+    });
   });
 
   describe("removeTrailingPathSep()", () => {
