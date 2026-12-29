@@ -82,6 +82,21 @@ describe("responseOverrides()", () => {
     expect(res.setHeader).toHaveBeenCalledWith("Location", "/.auth/login/aad/post_login_redirect_uri=%2Ffoo%3Fwith%3Dquery%26params%3D1-1");
   });
 
+  it("should use the same rewrite path for every request", () => {
+    userConfig = {
+      "404": {
+        rewrite: "/errors/404.html",
+      },
+    };
+
+    for (let i = 0; i < 3; i++) {
+      req.url = "/missing";
+      res.statusCode = 404;
+      responseOverrides(req, res, userConfig);
+      expect(req.url).toBe(`${CUSTOM_URL_SCHEME}errors/404.html`);
+    }
+  });
+
   it("should override redirect rule", () => {
     res.statusCode = 404;
     userConfig = {

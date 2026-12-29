@@ -46,8 +46,7 @@ export function responseOverrides(req: http.IncomingMessage, res: http.ServerRes
           return;
         }
 
-        rule.rewrite = rule.rewrite.replace("/", "");
-        req.url = `${CUSTOM_URL_SCHEME}${rule.rewrite}`;
+        req.url = `${CUSTOM_URL_SCHEME}${rule.rewrite.replace("/", "")}`;
 
         logger.silly(` - rewrite: ${chalk.yellow(req.url)}`);
       }
